@@ -1,5 +1,8 @@
 # Step 1 — JS/TS 共存工具链
 
+当前专项状态：Phase 1 已结束，最终范围与验证以 [收尾记录](./phase-1-closeout.md) 为准。
+下文保留工具链步骤当时的验证记录。
+
 验证日期：2026-11-06。范围仅限本 Wild Oasis 应用。
 
 ## 当前状态
@@ -79,3 +82,7 @@ CabinTable-v1、SalesChart、Pagination 和 ProtectedRoute。未关闭规则或�
 后续阶段：[Step 2 — Cabins 读取链路迁移](./cabins-read.md)，包含实现范围、行为决策、验证结果与未完成项。
 
 [Step 3 — Bookings 列表与详情读取链路](./bookings-read.md)：区分列表/详情投影，验证 Dashboard 与入住调用方兼容性。
+
+[Step 4 — Cabins 写入](./cabins-write.md)；
+[TypeScript 复盘卡](./typescript-review-cards.md)；
+[Phase 1 收尾](./phase-1-closeout.md)。
