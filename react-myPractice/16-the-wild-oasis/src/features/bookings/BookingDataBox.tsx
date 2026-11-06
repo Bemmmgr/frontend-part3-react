@@ -1,5 +1,4 @@
 import styled from "styled-components";
-import { format, isToday } from "date-fns";
 import {
   HiOutlineChatBubbleBottomCenterText,
   HiOutlineCheckCircle,
@@ -10,7 +9,8 @@ import {
 import DataItem from "../../ui/DataItem";
 import { Flag } from "../../ui/Flag";
 
-import { formatDistanceFromNow, formatCurrency } from "../../utils/helpers";
+import { bookingAmount, bookingDate, bookingRelativeDate } from "./bookingDisplay";
+import type { BookingDetailData } from "./bookingTypes";
 
 const StyledBookingDataBox = styled.section`
   /* Box */
@@ -68,7 +68,7 @@ const Guest = styled.div`
   }
 `;
 
-const Price = styled.div`
+const Price = styled.div<{ $isPaid: boolean | null }>`
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -102,7 +102,7 @@ const Footer = styled.footer`
 `;
 
 // A purely presentational component
-function BookingDataBox({ booking }) {
+function BookingDataBox({ booking }: { booking: BookingDetailData }) {
   const {
     created_at,
     startDate,
@@ -115,8 +115,8 @@ function BookingDataBox({ booking }) {
     hasBreakfast,
     observations,
     isPaid,
-    guests: { fullName: guestName, email, country, countryFlag, nationalID },
-    cabins: { name: cabinName },
+    guests,
+    cabins,
   } = booking;
 
   return (
@@ -125,29 +125,26 @@ function BookingDataBox({ booking }) {
         <div>
           <HiOutlineHomeModern />
           <p>
-            {numNights} nights in Cabin <span>{cabinName}</span>
+            {numNights ?? "Unknown"} nights in Cabin <span>{cabins?.name ?? "Unavailable"}</span>
           </p>
         </div>
 
         <p>
-          {format(new Date(startDate), "EEE, MMM dd yyyy")} (
-          {isToday(new Date(startDate))
-            ? "Today"
-            : formatDistanceFromNow(startDate)}
-          ) &mdash; {format(new Date(endDate), "EEE, MMM dd yyyy")}
+          {bookingDate(startDate, "EEE, MMM dd yyyy")} ({bookingRelativeDate(startDate)})
+          &mdash; {bookingDate(endDate, "EEE, MMM dd yyyy")}
         </p>
       </Header>
 
       <Section>
         <Guest>
-          {countryFlag && <Flag src={countryFlag} alt={`Flag of ${country}`} />}
+          {guests?.countryFlag && <Flag src={guests.countryFlag} alt={`Flag of ${guests.nationality ?? "unknown country"}`} />}
           <p>
-            {guestName} {numGuests > 1 ? `+ ${numGuests - 1} guests` : ""}
+            {guests?.fullName ?? "Guest unavailable"} {numGuests !== null && numGuests > 1 ? `+ ${numGuests - 1} guests` : ""}
           </p>
           <span>&bull;</span>
-          <p>{email}</p>
+          <p>{guests?.email ?? "Email unavailable"}</p>
           <span>&bull;</span>
-          <p>National ID {nationalID}</p>
+          <p>National ID {guests?.nationalID ?? "unavailable"}</p>
         </Guest>
 
         {observations && (
@@ -160,25 +157,25 @@ function BookingDataBox({ booking }) {
         )}
 
         <DataItem icon={<HiOutlineCheckCircle />} label="Breakfast included?">
-          {hasBreakfast ? "Yes" : "No"}
+          {hasBreakfast === null ? "Unknown" : hasBreakfast ? "Yes" : "No"}
         </DataItem>
 
         <Price $isPaid={isPaid}>
           <DataItem icon={<HiOutlineCurrencyDollar />} label={`Total price`}>
-            {formatCurrency(totalPrice)}
+            {bookingAmount(totalPrice)}
 
             {hasBreakfast &&
-              ` (${formatCurrency(cabinPrice)} cabin + ${formatCurrency(
+              ` (${bookingAmount(cabinPrice)} cabin + ${bookingAmount(
                 extrasPrice
               )} breakfast)`}
           </DataItem>
 
-          <p>{isPaid ? "Paid" : "Will pay at property"}</p>
+          <p>{isPaid === null ? "Payment status unknown" : isPaid ? "Paid" : "Will pay at property"}</p>
         </Price>
       </Section>
 
       <Footer>
-        <p>Booked {format(new Date(created_at), "EEE, MMM dd yyyy, p")}</p>
+        <p>Booked {bookingDate(created_at, "EEE, MMM dd yyyy, p")}</p>
       </Footer>
     </StyledBookingDataBox>
   );

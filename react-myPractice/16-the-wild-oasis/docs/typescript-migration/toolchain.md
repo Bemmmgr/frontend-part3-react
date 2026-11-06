@@ -77,3 +77,5 @@ CabinTable-v1、SalesChart、Pagination 和 ProtectedRoute。未关闭规则或�
 [typescript-eslint 兼容范围](https://typescript-eslint.io/users/dependency-versions/)。
 
 后续阶段：[Step 2 — Cabins 读取链路迁移](./cabins-read.md)，包含实现范围、行为决策、验证结果与未完成项。
+
+[Step 3 — Bookings 列表与详情读取链路](./bookings-read.md)：区分列表/详情投影，验证 Dashboard 与入住调用方兼容性。

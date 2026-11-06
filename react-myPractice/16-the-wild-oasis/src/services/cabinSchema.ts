@@ -14,7 +14,7 @@ function isNullableSmallint(value: unknown): value is number | null {
   );
 }
 
-function isCabin(value: unknown): value is Cabin {
+export function isCabin(value: unknown): value is Cabin {
   return (
     typeof value === "object" &&
     value !== null &&
