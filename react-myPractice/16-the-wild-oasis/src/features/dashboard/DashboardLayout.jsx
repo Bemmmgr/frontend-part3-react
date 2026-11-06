@@ -7,6 +7,7 @@ import { useCabins } from "../cabins/useCabins";
 import SalesChart from "./SalesChart";
 import DurationChart from "./DurationChart";
 import TodayActivity from "../check-in-out/TodayActivity";
+import CabinQueryError from "../cabins/CabinQueryError";
 
 const StyledDashboardLayout = styled.div`
   display: grid;
@@ -19,9 +20,22 @@ function DashboardLayout() {
   // 29027
   const { isLoading: isLoading1, bookings } = useRecentBookings();
   const { isLoading: isLoading2, confirmedStays, numDays } = useRecentStays();
-  const { cabins, isLoading: isLoading3 } = useCabins();
+  const {
+    cabins,
+    isLoading: isLoading3,
+    isError: cabinsError,
+    isFetching: cabinsFetching,
+    refetch: refetchCabins,
+  } = useCabins();
 
   if (isLoading1 || isLoading2 || isLoading3) return <Spinner />;
+  if (cabinsError || !cabins)
+    return (
+      <CabinQueryError
+        onRetry={() => void refetchCabins()}
+        isRetrying={cabinsFetching}
+      />
+    );
 
   return (
     <StyledDashboardLayout>

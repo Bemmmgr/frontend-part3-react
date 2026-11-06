@@ -75,3 +75,5 @@ CabinTable-v1、SalesChart、Pagination 和 ProtectedRoute。未关闭规则或�
 参考：[TypeScript allowJs](https://www.typescriptlang.org/tsconfig/allowJs.html)、
 [Vite 4 TypeScript 支持](https://v4.vitejs.dev/guide/features.html#typescript)、
 [typescript-eslint 兼容范围](https://typescript-eslint.io/users/dependency-versions/)。
+
+后续阶段：[Step 2 — Cabins 读取链路迁移](./cabins-read.md)，包含实现范围、行为决策、验证结果与未完成项。

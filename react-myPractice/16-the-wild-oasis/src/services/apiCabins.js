@@ -1,15 +1,7 @@
 import supabase, { supabaseUrl } from "./supabase";
 
-export async function getCabins() {
-  const { data, error } = await supabase.from("cabins").select("*");
-
-  if (error) {
-    console.error(error);
-    throw new Error("Cabins could not be loaded");
-  }
-
-  return data;
-}
+// Preserve existing JS imports while the write operations remain unmigrated.
+export { getCabins } from "./apiCabinReads";
 
 // 27009 - create a new cabin
 export async function createEditCabin(newCabin, id) {

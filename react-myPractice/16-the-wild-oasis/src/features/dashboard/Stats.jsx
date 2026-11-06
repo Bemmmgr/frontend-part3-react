@@ -17,8 +17,10 @@ function Stats({ bookings, confirmedStays, numDays, cabinCount }) {
   const checkins = confirmedStays.length;
   // 4.
   const occupation =
-    confirmedStays.reduce((acc, cur) => acc + cur.numNights, 0) /
-    (numDays * cabinCount);
+    cabinCount === 0
+      ? null
+      : confirmedStays.reduce((acc, cur) => acc + cur.numNights, 0) /
+        (numDays * cabinCount);
 
   return (
     <>
@@ -44,7 +46,7 @@ function Stats({ bookings, confirmedStays, numDays, cabinCount }) {
         title="Occupancy rate"
         color="yellow"
         icon={<HiOutlineChartBar />}
-        value={Math.round(occupation * 100)}
+        value={occupation === null ? "—" : Math.round(occupation * 100)}
       />
     </>
   );
