@@ -6,33 +6,21 @@ import Modal from "../../ui/Modal";
 import ConfirmDelete from "../../ui/ConfirmDelete";
 import Menus from "../../ui/Menus";
 
-// Write operations remain JS until the separate form/mutation migration.
+import { duplicateCabinInput } from "./cabinWriteModel";
+
+// The UI shell stays JS; commands and mutation hooks are typed.
 /** @param {{ cabin: import("./cabinTypes").Cabin }} props */
 function CabinRowActions({ cabin }) {
   // 27012 - edit a cabin
   const { isDeleting, deleteCabin } = useDeleteCabin();
   //  27014 - ducaplicating cabins
-  const { createCabin } = useCreateCabin();
+  const { createCabin, isCreating } = useCreateCabin();
 
-  const {
-    id: cabinId,
-    name,
-    maxCapacity,
-    regularPrice,
-    discount,
-    image,
-    description,
-  } = cabin;
+  const cabinId = cabin.id;
+  const duplicateInput = duplicateCabinInput(cabin);
 
   function handleDuplicate() {
-    createCabin({
-      name: `Copy of ${name}`,
-      maxCapacity,
-      regularPrice,
-      discount,
-      description,
-      image,
-    });
+    if (duplicateInput && !isCreating) createCabin(duplicateInput);
   }
 
   return (
@@ -42,7 +30,7 @@ function CabinRowActions({ cabin }) {
         <Menus.Menu>
           <Menus.Toggle id={cabinId} />
           <Menus.List id={cabinId}>
-            <Menus.Button icon={<HiSquare2Stack />} onClick={handleDuplicate}>
+            <Menus.Button icon={<HiSquare2Stack />} onClick={handleDuplicate} disabled={isCreating || isDeleting || !duplicateInput}>
               Duplicate
             </Menus.Button>
 
